@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block encabezado %}
+<h1> Última temporada {{ anyo }}-{{ siguiente }} </h1>
+{% endblock %}
+
+{% block contenido %}
+
+<!-- Regroup para agrupar los partidos por jornada -->
+{% regroup partidos by jornada as jornadas %}
+
+{% for jornada in jornadas %}
+    <h3>Jornada: {{ jornada.grouper.numero }}</h3>
+    <ul>
+        {% for partido in jornada.list %}
+            <li>{{ partido.equipo_local }} vs {{ partido.equipo_visitante }} - Goles: {{ partido.goles_local }} - {{ partido.goles_visitante }}</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+
+{% endblock %}

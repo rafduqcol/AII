@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block encabezado %}
+<h1>Detalles del Equipo</h1>
+{% endblock %}
+
+{% block contenido %}
+    <h2>{{ equipo.nombre }}</h2>
+    <p><strong>Estadio:</strong> {{ equipo.estadio }}</p>
+    <p><strong>Capacidad:</strong> {{ equipo.aforo }}</p>
+    <p><strong>Fundación:</strong> {{ equipo.anyo_fundacion }}</p>
+    <p><strong>Direccion:</strong> {{ equipo.direccion }}</p>
+
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Películas puntuadas por el usuario {% endblock %}
+
+{% block contenido %} 
+
+    <form id="formulario" method="post" action="">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Buscar películas puntuadas por un usuario</legend>
+            {{ formulario.as_p }}
+            <br><br>
+            <input type="submit" value="Buscar"/>
+        </fieldset>
+    </form>
+	    
+    <hr>
+
+    {% if usuario %}
+        <h4>Películas puntuadas por el usuario {{ usuario.nombre }}:</h4>
+
+        {% if items %}
+        <dl class="uk-description-list-line">
+            {% for puntuacion in items %}
+                <dd>
+                    Título: {{ puntuacion.0.idPelicula.titulo }}  
+                    - Puntuación: {{ puntuacion.0.puntuacion|floatformat:"1" }}
+                </dd>    
+            {% endfor %}
+        </dl>
+        {% else %}
+        <p>Este usuario no ha puntuado ninguna película.</p>
+        {% endif %}
+    {% endif %}
+
+{% endblock %}

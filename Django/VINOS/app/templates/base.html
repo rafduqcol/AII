@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='utf-8'>
+</head>
+<body>
+  <header> 
+  	{% block encabezado %}{% endblock %}
+  	<nav>
+  		<dl>
+			<dd><a href='/'>Inicio</h3></dd>
+			<dd><a href='/vinosPorDenominacion'>Vinos agrupados por denominación.</a></dd>
+			<dd><a href='/vinosPorAnyo'>Vinos agrupados por año</a></dd>
+			<dd><a href='/buscarPorUvas'>Buscar vinos por uvas</a></dd>
+			<dd><a href='/cargar'>Cargar.  <strong>AVISO: Se borrar&aacute;n todos los datos</strong></a></dd>
+		</dl>
+	</nav>
+  </header>
+  <section>
+    {% block contenido %}{% endblock %}
+  </section>
+  {% block pie %}{% endblock %} 
+</body>
+</html>

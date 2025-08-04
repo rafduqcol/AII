@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block encabezado %}
+<h1>Lista de Equipos</h1>
+{% endblock %}
+
+{% block contenido %}
+    <h2>Equipos Disponibles</h2>
+    <ul>
+        {% for equipo in equipos %}
+            <li>
+                <a href="{% url 'detalles_equipo' equipo.id %}">{{ equipo.nombre }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

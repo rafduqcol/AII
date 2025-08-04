@@ -1,0 +1,37 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Recomendación de películas para un usuario {% endblock %}
+
+{% block contenido %}
+
+    <form id="formulario" method="post" action=''>
+        {% csrf_token %}
+        <fieldset>
+            <legend>Búsqueda de Usuario</legend>
+            {{ formulario }}
+            <br><br>
+            <input type='submit' value='Realizar Búsqueda'/>
+        </fieldset>
+    </form>
+    
+    <hr>
+
+    {% if items %}
+        <h4>Películas recomendadas para el usuario {{ usuario.idUsuario }}:
+            Edad: {{ usuario.edad }} | Sexo: {{ usuario.sexo }} | Ocupación: {{ usuario.ocupacion.nombre }} | CP: {{ usuario.codigoPostal }}
+        </h4>
+        
+        <dl class="uk-description-list-line">
+            {% for pelicula, puntuacion in items %}
+                <dd>
+                    <strong>Título:</strong> {{ pelicula.titulo }} 
+                    <br>
+                    <strong>Puntuación:</strong> {{ puntuacion|floatformat:"2" }}
+                </dd>
+            {% endfor %}
+        </dl>
+    {% else %}
+        <p>No se encontraron películas recomendadas para este usuario.</p>
+    {% endif %}
+
+{% endblock %}

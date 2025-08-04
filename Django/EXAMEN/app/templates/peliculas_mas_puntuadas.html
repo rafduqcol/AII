@@ -1,0 +1,26 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Recomendación de usuarios para una película {% endblock %}
+
+{% block contenido %}
+
+    <h1>Recomendación de usuarios para una película</h1>
+
+    {% if items %}
+        <h4>Las dos peliculas que mas puntuaciones han recibido son:</h4>
+        
+        <dl class="uk-description-list-line">
+            {% for pelicula in items %}
+                <dd>
+                    <strong>Nombre de la pelicula:</strong> {{ pelicula.titulo }} 
+                    <br>
+                    <strong>Id de IMDB:</strong> {{ pelicula.idIMBD }}
+                    <strong>Generos:</strong> {{ pelicula.generos }}
+                </dd>
+            {% endfor %}
+        </dl>
+    {% else %}
+        <p>No se han encontrado peliculas con el genero seleccionado</p>
+    {% endif %}
+
+{% endblock %}

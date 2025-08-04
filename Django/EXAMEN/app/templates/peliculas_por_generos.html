@@ -1,0 +1,36 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Recomendación de usuarios para una película {% endblock %}
+
+{% block contenido %}
+
+    <form id="formulario" method="post" action=''>
+        {% csrf_token %}
+        <fieldset>
+            <legend>Elige el genero </legend>
+            {{ formulario }}
+            <br><br>
+            <input type='submit' value='Realizar Búsqueda'/>
+        </fieldset>
+    </form>
+    
+    <hr>
+
+    {% if items %}
+        <h4>Las peliculas para el genero seleccionado son: </h4>
+        
+        <dl class="uk-description-list-line">
+            {% for pelicula in items %}
+                <dd>
+                    <strong>Nombre de la pelicula:</strong> {{ pelicula.titulo }} 
+                    <br>
+                    <strong>Id de IMDB:</strong> {{ pelicula.idIMBD }}
+                    <strong>Generos:</strong> {{ pelicula.generos }}
+                </dd>
+            {% endfor %}
+        </dl>
+    {% else %}
+        <p>No se han encontrado peliculas con el genero</p>
+    {% endif %}
+
+{% endblock %}

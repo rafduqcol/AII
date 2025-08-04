@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block encabezado %}
+<h1>Vinos por Denominación</h1>
+{% endblock %}
+
+{% block contenido %}
+<p>Listado de vinos agrupados por denominación:</p>
+
+<ul>
+    {% regroup vinos by denominacion as grouped_vinos %}
+    {% for grupo in grouped_vinos %}
+        <li>
+            <strong>{{ grupo.grouper }}</strong>
+            <ul>
+                {% for vino in grupo.list %}
+                    <li>{{ vino.nombre }}</li>
+                {% endfor %}
+            </ul>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
